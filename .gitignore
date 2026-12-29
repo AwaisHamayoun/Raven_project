@@ -1,0 +1,10 @@
+datasets/
+runs/
+work/
+results/val/
+__pycache__/
+*.egg-info/
+*.cache
+*.zip
+/yolo11n.pt
+venv/

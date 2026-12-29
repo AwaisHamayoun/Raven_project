@@ -1,0 +1,9 @@
+# Every setting of the experiment. Both training arms share all of them except `degrade_p`.
+data: datasets/african-wildlife/data.yaml
+weights: yolo11n.pt          # COCO-pretrained starting point
+imgsz: 320
+batch: 16
+epochs: 25
+seed: 0
+degrade_p: 0.6               # robust arm: share of training samples that get one degradation
+threads: 2                   # CPU threads used by every runtime in the benchmark

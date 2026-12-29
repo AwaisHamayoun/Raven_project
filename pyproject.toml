@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "raven-vision"
+version = "1.0.0"
+description = "Robust object detection under low light, blur and compression, benchmarked on CPU"
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.10"
+dependencies = [
+  "ultralytics>=8.3.0", "opencv-python>=4.9", "numpy", "psutil", "matplotlib", "pyyaml",
+  "onnx", "onnxruntime", "openvino>=2024.0", "nncf",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+raven = "raven.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
